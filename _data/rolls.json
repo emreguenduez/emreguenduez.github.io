@@ -45,5 +45,76 @@
         "alt": "Long evening shadows across the field as people stand and watch the sky, apartment blocks behind them."
       }
     ]
+  },
+  {
+    "id": "krorez-beach-hike",
+    "title": "Krorez Beach Hike",
+    "subtitle": "2026",
+    "frames": [
+      {
+        "src": "/photos/img-6903-mx9enxa9.jpg",
+        "alt": "View from the entrance of the Monastery of Saint Mary"
+      },
+      {
+        "src": "/photos/img-6904-mx9enz9k.jpg",
+        "alt": "Monastery of Saint Mary"
+      },
+      {
+        "src": "/photos/img-6909-mx9eo0z2.jpg",
+        "alt": "Monastery of Saint Mary"
+      },
+      {
+        "src": "/photos/img-6913-mx9eo2qv.jpg",
+        "alt": "Monastery of Saint Mary"
+      },
+      {
+        "src": "/photos/img-6920-mx9eo4vw.jpg",
+        "alt": "Monastery of Saint Mary"
+      },
+      {
+        "src": "/photos/img-6923-mx9eo6xe.jpg",
+        "alt": "Monastery of Saint Mary"
+      },
+      {
+        "src": "/photos/img-6931-mx9eo8xf.jpg",
+        "alt": "View of the Kakome beach"
+      },
+      {
+        "src": "/photos/img-6935-mx9eob41.jpg",
+        "alt": "Bunker"
+      },
+      {
+        "src": "/photos/img-6945-mx9eodk1.jpg",
+        "alt": "Descending into the Krorez beach"
+      },
+      {
+        "src": "/photos/img-6950-mx9eofam.jpg",
+        "alt": "Descending into the Krorez beach"
+      },
+      {
+        "src": "/photos/img-6962-mx9eoh5m.jpg",
+        "alt": "Holy Monastery of Krorez Bay, Dormition of the Virgin"
+      },
+      {
+        "src": "/photos/img-7106-mx9eoj8r.jpg",
+        "alt": "Holy Monastery of Krorez Bay, Dormition of the Virgin"
+      },
+      {
+        "src": "/photos/img-4132-mx9eol28.jpg",
+        "alt": "Holy Monastery of Krorez Bay, Dormition of the Virgin"
+      },
+      {
+        "src": "/photos/img-7107-mx9eomlq.jpg",
+        "alt": "Holy Monastery of Krorez Bay, Dormition of the Virgin"
+      },
+      {
+        "src": "/photos/img-7124-mx9eooid.jpg",
+        "alt": "View from up top, after sunset"
+      },
+      {
+        "src": "/photos/img-7160-mx9eoqix.jpg",
+        "alt": "Hike done, sun has set"
+      }
+    ]
   }
 ]
