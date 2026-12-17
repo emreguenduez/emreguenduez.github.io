@@ -22,7 +22,7 @@ on:
 
 permissions:
   contents: write
-  pages: write
+  actions: write
 
 concurrency:
   group: resume-pdf
@@ -73,7 +73,7 @@ jobs:
           git push
 
       - name: Publish
-        # pushes made with the workflow token don't always start a Pages build on their own
+        # a push made with the workflow token doesn't start other workflows, so start the deploy here
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+        run: gh workflow run deploy.yml --ref main

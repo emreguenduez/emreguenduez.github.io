@@ -1,0 +1,66 @@
+# Builds the site and publishes it to GitHub Pages.
+# Replaces the built-in Pages build, which on 2026-12-13 published empty files after several quick
+# saves from /admin/ cancelled each other's builds. Here a running deploy is never cancelled, and
+# nothing is published unless the build checks out.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  # the Resume PDF workflow starts this after committing new PDFs (its own push can't trigger a run)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time. A newer one waits instead of cancelling the one in progress;
+# if several are waiting, only the newest runs, and it builds the latest main anyway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Build the site
+        env:
+          JEKYLL_ENV: production
+        run: |
+          gem install jekyll --no-document
+          jekyll build -d _site
+
+      - name: Check the build
+        # a page or file that came out missing or empty stops the deploy; the live site stays as it was
+        run: |
+          fail=0
+          for f in index.html de/index.html projects/index.html photography/index.html \
+                   style.css resume.js rolls.js resume.pdf resume-de.pdf; do
+            if [ ! -s "_site/$f" ]; then echo "::error::_site/$f is missing or empty"; fail=1; fi
+          done
+          grep -q 'id="resume"' _site/index.html || { echo "::error::the home page has no resume"; fail=1; }
+          exit $fail
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
